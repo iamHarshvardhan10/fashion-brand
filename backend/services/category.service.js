@@ -60,6 +60,43 @@ export async function getCategoryById(id) {
     return category
 }
 
+// Storefront category page: the live category, its live sub-categories, and how many live
+// products each one holds (so the page can show counts and hide empty filters).
+export async function getStorefrontCategory(slug) {
+    const liveProducts = { where: { status: 'ACTIVE' } }
+    const category = await prisma.category.findFirst({
+        where: { slug, isActive: true },
+        select: {
+            id: true,
+            name: true,
+            slug: true,
+            description: true,
+            imageUrl: true,
+            _count: { select: { products: liveProducts } },
+            subCategories: {
+                where: { isActive: true },
+                orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
+                select: {
+                    id: true,
+                    name: true,
+                    slug: true,
+                    description: true,
+                    imageUrl: true,
+                    _count: { select: { products: liveProducts } },
+                },
+            },
+        },
+    })
+    if (!category) throw ApiError.notFound('Category not found')
+
+    const { _count, subCategories, ...rest } = category
+    return {
+        ...rest,
+        productCount: _count.products,
+        subCategories: subCategories.map(({ _count: count, ...sub }) => ({ ...sub, productCount: count.products })),
+    }
+}
+
 export async function createCategory(data, file) {
     const slug = resolveSlug(data.slug, data.name)
     await assertUnique({ name: data.name, slug })

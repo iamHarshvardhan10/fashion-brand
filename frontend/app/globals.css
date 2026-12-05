@@ -63,6 +63,26 @@
       transform: translateX(-50%);
     }
   }
+
+  /* Nudges the size picker when Buy now is pressed without a size */
+  @keyframes shake {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-6px);
+    }
+    75% {
+      transform: translateX(6px);
+    }
+  }
+}
+
+/* Room for the product page's fixed mobile "Buy now" bar so it never covers the footer */
+@media (width < 64rem) {
+  body:has([data-sticky-buy]) {
+    padding-bottom: 4.5rem;
+  }
 }
 
 :root {

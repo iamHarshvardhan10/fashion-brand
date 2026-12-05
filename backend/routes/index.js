@@ -7,6 +7,7 @@ import industryRoutes from './industry.routes.js'
 import categoryRoutes from './category.routes.js'
 import subCategoryRoutes from './subCategory.routes.js'
 import userRoutes from './user.routes.js'
+import { cartRoutes, wishlistRoutes } from './shopper.routes.js'
 
 const router = Router()
 
@@ -18,5 +19,7 @@ router.use('/banners', bannerRoutes)
 router.use('/products', productRoutes)
 router.use('/collections', collectionRoutes)
 router.use('/industries', industryRoutes)
+router.use('/cart', cartRoutes)
+router.use('/wishlist', wishlistRoutes)
 
 export default router

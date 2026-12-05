@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getShopProduct, productHref } from "@/lib/catalog";
 import { products } from "@/lib/home-data";
 import { getProductDetail, getRelatedProducts } from "@/lib/product-data";
 import {
@@ -26,8 +27,13 @@ export async function generateMetadata({ params }: PageProps<"/product/[id]">): 
     return product ? { title: product.name, description: product.description } : {};
 }
 
+// Legacy URL. Real products (looked up by slug or id) move to /shop/:category/:sub/:slug-:id;
+// only the home page's built-in sample products (p1…p12) still render here.
 export default async function ProductPage({ params }: PageProps<"/product/[id]">) {
     const { id } = await params;
+    const live = await getShopProduct(id);
+    if (live) permanentRedirect(productHref(live));
+
     const product = getProductDetail(id);
     if (!product) notFound();
 

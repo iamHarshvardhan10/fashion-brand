@@ -56,6 +56,7 @@ function toListItem(product) {
     return {
         ...rest,
         image: images[0] ?? null,
+        hoverImage: images[1] ?? null, // storefront cards swap to this on hover
         variantCount: active.length,
         lowStockCount: active.filter((v) => v.stock > 0 && v.stock <= v.lowStockThreshold).length,
         outOfStockCount: active.filter((v) => v.stock === 0).length,
@@ -207,10 +208,11 @@ export async function listProducts({ search, status, categoryId, subCategoryId, 
             skip: (page - 1) * pageSize,
             take: pageSize,
             include: {
-                category: { select: { id: true, name: true } },
-                subCategory: { select: { id: true, name: true } },
+                // Slugs build the storefront URL: /shop/:category/:subCategory/:slug-:id
+                category: { select: { id: true, name: true, slug: true } },
+                subCategory: { select: { id: true, name: true, slug: true } },
                 industries: INDUSTRIES_INCLUDE,
-                images: { orderBy: { sortOrder: 'asc' }, take: 1 },
+                images: { orderBy: { sortOrder: 'asc' }, take: 2 },
                 variants: { select: { stock: true, lowStockThreshold: true, isActive: true } },
             },
         }),

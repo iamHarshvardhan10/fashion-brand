@@ -32,3 +32,6 @@ export const listCategoriesSchema = {
 }
 
 export const categoryIdSchema = { params: idParams }
+
+// Storefront category page: /shop/:slug
+export const categorySlugSchema = { params: z.object({ slug }) }

@@ -2,21 +2,27 @@
 // Until then, each product's gallery borrows photos from its own category so the layout has something to show.
 import { products, type Product } from "@/lib/home-data";
 
-export type ProductDetail = Product & {
+// What the product page renders; built from the static samples below or from the API (components/product/ProductView.tsx)
+export type ProductDetail = Omit<Product, "category"> & {
     categoryLabel: string;
     categoryHref: string;
     images: string[];
-    sizes: { label: string; inStock: boolean }[];
+    // variantId/stock are only known for live products; the built-in samples can't be checked out
+    sizes: { label: string; inStock: boolean; variantId?: string; stock?: number }[];
+    checkoutId?: string; // product id for /checkout
+    returnWindowDays?: number;
+    codAvailable?: boolean;
+    maxPerOrder?: number | null;
     details: { label: string; value: string[] }[];
     description: string;
     highlights: string[];
 };
 
 const categoryMeta: Record<Product["category"], { label: string; href: string; sizes: string[] }> = {
-    tshirts: { label: "T-Shirts", href: "/tshirts", sizes: ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL"] },
-    shirts: { label: "Shirts", href: "/shirts", sizes: ["XS", "S", "M", "L", "XL", "XXL"] },
-    jeans: { label: "Jeans", href: "/jeans", sizes: ["28", "30", "32", "34", "36", "38"] },
-    sneakers: { label: "Sneakers", href: "/sneakers", sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11"] },
+    tshirts: { label: "T-Shirts", href: "/shop/tshirts", sizes: ["XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL"] },
+    shirts: { label: "Shirts", href: "/shop/shirts", sizes: ["XS", "S", "M", "L", "XL", "XXL"] },
+    jeans: { label: "Jeans", href: "/shop/jeans", sizes: ["28", "30", "32", "34", "36", "38"] },
+    sneakers: { label: "Sneakers", href: "/shop/sneakers", sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11"] },
 };
 
 const material: Record<Product["category"], string[]> = {
@@ -51,7 +57,9 @@ export function getProductDetail(id: string): ProductDetail | undefined {
     };
 }
 
-export function getRelatedProducts(product: Product, limit = 4) {
+export function getRelatedProducts({ id }: { id: string }, limit = 4) {
+    const product = products.find((p) => p.id === id);
+    if (!product) return [];
     const sameCategory = products.filter((p) => p.category === product.category && p.id !== product.id);
     const others = products.filter((p) => p.category !== product.category);
     return [...sameCategory, ...others].slice(0, limit);

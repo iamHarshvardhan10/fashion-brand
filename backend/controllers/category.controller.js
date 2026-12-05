@@ -15,6 +15,11 @@ export async function getCategory(req, res) {
     res.json({ success: true, data: category })
 }
 
+export async function getCategoryBySlug(req, res) {
+    const category = await categoryService.getStorefrontCategory(req.params.slug)
+    res.json({ success: true, data: category })
+}
+
 export async function createCategory(req, res) {
     const category = await categoryService.createCategory(req.body, req.file)
     res.status(201).json({ success: true, message: 'Category created', data: category })

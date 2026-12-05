@@ -28,6 +28,17 @@ export function canAccess(role: Role | undefined, pathname: string) {
 
 export const isStaff = (role?: Role) => Boolean(role && STAFF_ROLES.includes(role));
 
+// Storefront sign-in page; ?next= brings the shopper back (e.g. to /checkout)
+export const STORE_LOGIN_PATH = "/login";
+
+// Only follow ?next= to our own storefront pages (no open redirects, no dashboard)
+export function safeStorePath(next: string | null | undefined, fallback = "/") {
+    if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\") || next.startsWith("/dashboard")) {
+        return fallback;
+    }
+    return next;
+}
+
 // Only allow redirecting back to our own dashboard pages (no open redirects)
 export function safeNextPath(next: string | null | undefined) {
     if (!next || !next.startsWith("/dashboard") || next.startsWith("//") || next.startsWith(LOGIN_PATH)) {

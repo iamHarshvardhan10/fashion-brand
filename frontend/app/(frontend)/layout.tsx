@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../globals.css";
 import Footer from "@/components/core/Footer";
 import Navbar from "@/components/core/Navbar";
+import ShopperProvider from "@/components/providers/ShopperProvider";
 import { fontVariables } from "@/lib/fonts";
 
 export const metadata: Metadata = {
@@ -17,9 +18,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       {/* Browser extensions (e.g. ColorZilla) inject attributes on <body>; don't flag those as hydration errors */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        <Navbar />
-        {children}
-        <Footer />
+        {/* Bag count + wishlist state for the navbar and every product button */}
+        <ShopperProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </ShopperProvider>
       </body>
     </html>
   );

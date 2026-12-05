@@ -11,16 +11,18 @@ export type Product = {
     image: string;
 };
 
+// Slugs must match the categories' slugs in Dashboard → Categories; the images are used
+// whenever a category has no image of its own there.
 export const categories = [
-    { label: "T-Shirts", href: "/tshirts", image: "/categories/tshirts.jpg" },
-    { label: "Shirts", href: "/shirts", image: "/categories/shirts.jpg" },
-    { label: "Jeans", href: "/jeans", image: "/categories/jeans.jpg" },
-    { label: "Trousers", href: "/trousers", image: "/categories/trousers.jpg" },
-    { label: "Jackets", href: "/jackets", image: "/categories/jackets.jpg" },
-    { label: "Sneakers", href: "/sneakers", image: "/categories/sneakers.jpg" },
-    { label: "Belts", href: "/belts", image: "/categories/belts.jpg" },
-    { label: "Perfumes", href: "/perfumes", image: "/categories/perfumes.jpg" },
-];
+    { label: "T-Shirts", slug: "tshirts", image: "/categories/tshirts.jpg" },
+    { label: "Shirts", slug: "shirts", image: "/categories/shirts.jpg" },
+    { label: "Jeans", slug: "jeans", image: "/categories/jeans.jpg" },
+    { label: "Trousers", slug: "trousers", image: "/categories/trousers.jpg" },
+    { label: "Jackets", slug: "jackets", image: "/categories/jackets.jpg" },
+    { label: "Sneakers", slug: "sneakers", image: "/categories/sneakers.jpg" },
+    { label: "Belts", slug: "belts", image: "/categories/belts.jpg" },
+    { label: "Perfumes", slug: "perfumes", image: "/categories/perfumes.jpg" },
+].map((c) => ({ ...c, href: `/shop/${c.slug}` }));
 
 export const productTabs = [
     { value: "all", label: "All" },

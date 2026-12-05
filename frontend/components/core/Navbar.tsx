@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDownIcon, HeartIcon, MenuIcon, SearchIcon, ShoppingBagIcon, UserIcon } from "lucide-react";
+import { ChevronDownIcon, MenuIcon, SearchIcon } from "lucide-react";
 import { getNavigation } from "@/lib/navigation";
 import { industryHref } from "@/lib/nav-links";
 import { cn } from "@/lib/utils";
 import NavMenu from "@/components/core/NavMenu";
-import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { AccountNavLink, BagNavLink, WishlistNavLink } from "@/components/core/NavShopperLinks";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -27,8 +27,9 @@ const trailingLinks = [
 ];
 
 const secondaryLinks = [
-    { label: "My Account", href: "/account" },
-    { label: "Watchlist", href: "/watchlist" },
+    { label: "My Account", href: "/login" },
+    { label: "Wishlist", href: "/wishlist" },
+    { label: "Bag", href: "/bag" },
     { label: "Help & Contact", href: "/help" },
 ];
 
@@ -40,9 +41,6 @@ const offers = [
     "Up to 40% off on sneakers",
     "Easy 15-day returns",
 ];
-
-// TODO: replace with the real cart count
-const bagCount = 0;
 
 export default async function Navbar() {
     const industries = await getNavigation();
@@ -188,34 +186,9 @@ export default async function Navbar() {
                         </SheetContent>
                     </Sheet>
 
-                    <Link
-                        href="/watchlist"
-                        aria-label="Watchlist"
-                        className={cn(buttonVariants({ variant: "ghost", size: "icon-lg" }), "hidden sm:inline-flex")}
-                    >
-                        <HeartIcon className="size-5" />
-                    </Link>
-
-                    <Link
-                        href="/account"
-                        aria-label="Profile"
-                        className={cn(buttonVariants({ variant: "ghost", size: "icon-lg" }), "hidden sm:inline-flex")}
-                    >
-                        <UserIcon className="size-5" />
-                    </Link>
-
-                    <Link
-                        href="/bag"
-                        aria-label={`Bag, ${bagCount} items`}
-                        className={cn(buttonVariants({ variant: "ghost", size: "icon-lg" }), "relative")}
-                    >
-                        <ShoppingBagIcon className="size-5" />
-                        {bagCount > 0 && (
-                            <Badge className="absolute -top-0.5 -right-0.5 h-4 min-w-4 px-1 text-[10px]">
-                                {bagCount}
-                            </Badge>
-                        )}
-                    </Link>
+                    <WishlistNavLink />
+                    <AccountNavLink />
+                    <BagNavLink />
                 </div>
             </nav>
         </header>

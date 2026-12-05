@@ -44,6 +44,20 @@ export const productEndpoints = {
     PRODUCT_IMAGE_ORDER_API: (id: string) => `${BASE_URL}/products/${id}/images/order`,
 };
 
+// Signed-in shoppers only
+export const cartEndpoints = {
+    CART_API: `${BASE_URL}/cart`,
+    CART_COUNT_API: `${BASE_URL}/cart/count`,
+    CART_ITEMS_API: `${BASE_URL}/cart/items`,
+    CART_ITEM_API: (id: string) => `${BASE_URL}/cart/items/${id}`,
+};
+
+export const wishlistEndpoints = {
+    WISHLIST_API: `${BASE_URL}/wishlist`,
+    WISHLIST_IDS_API: `${BASE_URL}/wishlist/ids`,
+    WISHLIST_ITEM_API: (productId: string) => `${BASE_URL}/wishlist/${productId}`,
+};
+
 export const subCategoryEndpoints = {
     SUB_CATEGORIES_API: `${BASE_URL}/sub-categories`,
     SUB_CATEGORY_DETAILS_API: (id: string) => `${BASE_URL}/sub-categories/${id}`,
